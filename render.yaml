@@ -12,7 +12,9 @@ services:
       - key: PORT
         value: 10000
       - key: NODE_OPTIONS
-        value: --max-old-space-size=6144
+        value: --max-old-space-size=7168
+      - key: NEXT_PRIVATE_MAX_WORKERS
+        value: "2"
       - key: GENERATE_SOURCEMAP
         value: "false"
       - key: OPENAI_API_KEY
