@@ -1,7 +1,5 @@
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
-
-RUN npm install -g npm@latest
 
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -14,7 +12,7 @@ ENV NODE_OPTIONS="--max-old-space-size=7168"
 
 RUN npm run build
 
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
