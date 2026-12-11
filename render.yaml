@@ -1,24 +1,12 @@
 services:
   - type: web
     name: omniroute
-    env: node
+    env: docker
     region: oregon
     plan: free
-    buildCommand: NODE_ENV=development npm install && NODE_ENV=production npm run build
-    startCommand: npm start
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: PORT
         value: 10000
-      - key: NODE_OPTIONS
-        value: --max-old-space-size=7168 --expose-gc
-      - key: NEXT_PRIVATE_MAX_WORKERS
-        value: "1"
-      - key: GENERATE_SOURCEMAP
-        value: "false"
-      - key: NEXT_TELEMETRY_DISABLED
-        value: "1"
       - key: OPENAI_API_KEY
         sync: false
       - key: GROQ_API_KEY
