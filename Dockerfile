@@ -2,7 +2,7 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --include=dev
+RUN npm cache clean --force && npm install --include=dev
 
 COPY . .
 
