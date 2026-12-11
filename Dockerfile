@@ -6,7 +6,7 @@ RUN npm install --legacy-peer-deps
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_OPTIONS="--max-old-space-size=7168 --gc-interval=100"
+ENV NODE_OPTIONS="--max-old-space-size=7168"
 ENV NEXT_PRIVATE_MAX_WORKERS=1
 ENV NEXT_CPU_COUNT=1
 ENV OMNIROUTE_USE_TURBOPACK=0
