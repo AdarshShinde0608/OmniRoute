@@ -12,11 +12,13 @@ services:
       - key: PORT
         value: 10000
       - key: NODE_OPTIONS
-        value: --max-old-space-size=7168
+        value: --max-old-space-size=7168 --expose-gc
       - key: NEXT_PRIVATE_MAX_WORKERS
-        value: "2"
+        value: "1"
       - key: GENERATE_SOURCEMAP
         value: "false"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
       - key: OPENAI_API_KEY
         sync: false
       - key: GROQ_API_KEY
